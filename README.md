@@ -1,63 +1,63 @@
-# Qinhan Hou 的学术主页
+# Qinhan Hou’s academic homepage
 
-网址：https://silentstars.github.io/<br>
-主题：[al-folio](https://github.com/alshedivat/al-folio) · GitHub Pages 免费托管
+Site: https://silentstars.github.io/<br>
+Theme: [al-folio](https://github.com/alshedivat/al-folio) · hosted free on GitHub Pages
 
-本地仓库放在 `/Users/qinhanhou/Sync/blog`。修改文字后提交并推送，GitHub 会自动更新网站；一般等 Actions 中的部署完成后就能看到。
+The local repository lives in `/Users/qinhanhou/Sync/blog`. Edit the content, then commit and push; GitHub rebuilds the site automatically, and changes appear once the deployment in Actions has finished.
 
-## 内容改哪里
+## Where to edit content
 
-| 想更新的内容 | 文件 |
+| What to update | File |
 | --- | --- |
-| 首页简介、研究方向、近期活动区的位置 | `_pages/about.md` |
-| 论文列表和首页精选论文 | `_bibliography/papers.bib` |
-| 暑校、poster 等活动 | `_data/activities.yml` |
-| 教学和指导学生 | `_pages/teaching.md` |
-| 网页版 CV | `_data/cv.yml` |
-| 供下载的 CV（LaTeX 源文件） | `cv/general/cv.tex`，用 `bin/build_cv.sh` 生成 |
-| 供下载的 CV（发布的 PDF） | `assets/pdf/cv.pdf` |
-| 邮箱、Scholar、ORCID、GitHub 链接 | `_data/socials.yml` |
-| 个人照片 | `assets/img/qinhan-hou.jpg` |
-| 配色和照片的网页显示比例 | `_sass/_personal.scss` |
+| Homepage introduction, research directions, position of the recent-activities section | `_pages/about.md` |
+| Publication list and selected papers on the homepage | `_bibliography/papers.bib` |
+| Summer schools, posters and other activities | `_data/activities.yml` |
+| Teaching and student supervision | `_pages/teaching.md` |
+| Web CV | `_data/cv.yml` |
+| Downloadable CV (LaTeX source) | `cv/general/cv.tex`, built with `bin/build_cv.sh` |
+| Downloadable CV (published PDF) | `assets/pdf/cv.pdf` |
+| Email, Scholar, ORCID and GitHub links | `_data/socials.yml` |
+| Portrait | `assets/img/qinhan-hou.jpg` |
+| Colours and portrait cropping on the web page | `_sass/_personal.scss` |
 
-## 更新 CV
+## Updating the CV
 
-CV 的 LaTeX 源文件在 `cv/general/cv.tex`。修改后运行：
+The LaTeX source of the CV is `cv/general/cv.tex`. After editing it, run:
 
 ```bash
 bin/build_cv.sh
 ```
 
-它会编译 CV，并把 PDF 复制到 `assets/pdf/cv.pdf`（网站上的下载链接）。别忘了同步 `_data/cv.yml` 中对应的经历。
+This compiles the CV and copies the PDF to `assets/pdf/cv.pdf` (the download link on the site). Remember to update the matching entries in `_data/cv.yml` as well.
 
-这个 GitHub 仓库是公开的。`cv/` 里只有 `cv/general/cv.tex` 会被提交；针对具体申请的版本（如 `cv/biomedicum_fund/`）、原始照片和 LaTeX 中间文件都只保存在本地，由 `.gitignore` 排除。不要用 `git add -f` 强制添加它们。
+This GitHub repository is public. Only `cv/general/cv.tex` is committed from `cv/`; application-specific versions (such as `cv/biomedicum_fund/`), original photos and LaTeX build files stay local and are excluded by `.gitignore`. Do not force-add them with `git add -f`.
 
-## 加一篇论文
+## Adding a paper
 
-在 `_bibliography/papers.bib` 里复制一个现有条目，改标题、作者、年份、会议和链接即可。`selected = {true}` 会把它展示在首页；不想放首页就删掉该字段。Workshop、extended abstract、accepted main track、preprint 等状态请保留清楚。
+Copy an existing entry in `_bibliography/papers.bib` and change the title, authors, year, venue and links. `selected = {true}` shows the paper on the homepage; remove the field to keep it off the homepage. Keep statuses such as workshop, extended abstract, accepted main track and preprint clearly labelled.
 
-如果想给论文一个详情页，可以参考 `_pages/2026-11-19-many-solutions-one-answer.md`，把 BibTeX 文件放到 `files/`，再在 `papers.bib` 条目里用 `website` 字段指向它。新的会议缩写可以在 `_data/venues.yml` 里设置徽章颜色。
+To give a paper its own page, follow `_pages/2026-11-19-many-solutions-one-answer.md`: put the BibTeX file in `files/` and point to the page from the `website` field of the `papers.bib` entry. Badge colours for new venue abbreviations can be set in `_data/venues.yml`.
 
-主会论文使用新标题 *Avoiding Feature Collapse in Graph ODEs via Hysteretic Topology Evolution*。arXiv:2604.24293 仍是较早版本，因此保留相应说明。
+The main-track paper uses the new title *Avoiding Feature Collapse in Graph ODEs via Hysteretic Topology Evolution*. arXiv:2604.24293 remains its earlier version, so the corresponding note is kept.
 
-## 写博客
+## Writing a blog post
 
-在 `_posts/` 新建 `YYYY-MM-DD-title.md`。开头可以这样写，之后在分隔线下写正文：
+Create `YYYY-MM-DD-title.md` in `_posts/`. Start it like this and write the post below the closing separator:
 
 ```yaml
 ---
 layout: post
-title: "文章标题"
+title: "Post title"
 date: 2026-10-25
-description: "一句话介绍"
+description: "One-sentence summary"
 tags: [graph-learning]
 categories: [research]
 ---
 ```
 
-博客目前留有真实的空状态，没有填充示例文章。`_drafts/` 中的内容不会发布。
+The blog currently shows an honest empty state with no sample posts. Content in `_drafts/` is not published.
 
-## 保存并发布
+## Saving and publishing
 
 ```bash
 cd /Users/qinhanhou/Sync/blog
@@ -66,11 +66,11 @@ git commit -m "Help readers find my latest research"
 git push origin master
 ```
 
-也可以直接在 GitHub 网页上打开相应文件，点铅笔编辑，再提交。部署状态见仓库的 Actions 标签。
+You can also open a file on the GitHub website, click the pencil icon to edit it, and commit there. Deployment status is shown in the repository’s Actions tab.
 
-## 本地预览（可选）
+## Local preview (optional)
 
-使用 Ruby 3.3、Bundler 和 ImageMagick（本机已通过 Homebrew 安装 `ruby@3.3` 和 `imagemagick`）：
+This needs Ruby 3.3, Bundler and ImageMagick (`ruby@3.3` and `imagemagick` are installed on this machine through Homebrew):
 
 ```bash
 export PATH="/opt/homebrew/opt/ruby@3.3/bin:$PATH" LANG=en_US.UTF-8
@@ -78,8 +78,8 @@ bundle install
 bundle exec jekyll serve
 ```
 
-如果构建时出现 `invalid byte sequence in US-ASCII`，说明终端不是 UTF-8 环境，设置上面的 `LANG` 即可。
+If the build fails with `invalid byte sequence in US-ASCII`, the terminal is not using UTF-8; setting `LANG` as above fixes it.
 
-浏览器打开 http://localhost:4000/。修改 `_config.yml` 后需要重启预览。正常更新内容不需要在电脑上安装这些工具，GitHub Actions 会负责构建。
+Open http://localhost:4000/ in a browser. Restart the preview after changing `_config.yml`. Routine content updates do not require these tools locally; GitHub Actions handles the build.
 
-设计约定见 DESIGN.md；主题来源和更新说明见 THEME.md。
+Design conventions are in DESIGN.md; theme provenance and upgrade notes are in THEME.md.
