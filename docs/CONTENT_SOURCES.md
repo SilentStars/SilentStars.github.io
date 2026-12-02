@@ -1,6 +1,6 @@
 # Content sources
 
-Personal facts are drawn from the owner-provided CV (now cv/general/cv.tex in this repository; previously /Users/qinhanhou/Sync/cv/general/cv.tex) and same-thread confirmations, not inferred from affiliations.
+Personal facts are drawn from the owner-provided CV (cv/general/cv.tex in this repository) and same-thread confirmations, not inferred from affiliations.
 
 - Language-model preprint (owner-supplied, 2 December 2026): https://arxiv.org/abs/2611.25916 (v2, 26 November 2026). Page summary follows the arXiv abstract.
 
