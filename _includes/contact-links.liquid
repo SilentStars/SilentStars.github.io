@@ -1,0 +1,12 @@
+{% comment %}
+Labelled contact links for the homepage. The theme's icon-only row uses key names
+("Scholar userid") as link titles; visible text keeps each link descriptive.
+{% endcomment %}
+{% assign socials = site.data.socials %}
+<ul class="contact-links">
+  {% if socials.email %}<li><a href="mailto:{{ socials.email }}"><i class="fa-solid fa-envelope" aria-hidden="true"></i>{{ socials.email }}</a></li>{% endif %}
+  {% if socials.scholar_userid %}<li><a href="https://scholar.google.com/citations?user={{ socials.scholar_userid }}"><i class="ai ai-google-scholar" aria-hidden="true"></i>Google Scholar</a></li>{% endif %}
+  {% if socials.orcid_id %}<li><a href="https://orcid.org/{{ socials.orcid_id }}"><i class="ai ai-orcid" aria-hidden="true"></i>ORCID</a></li>{% endif %}
+  {% if socials.github_username %}<li><a href="https://github.com/{{ socials.github_username }}"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a></li>{% endif %}
+  {% if socials.cv_pdf %}<li><a href="{{ socials.cv_pdf | relative_url }}"><i class="ai ai-cv" aria-hidden="true"></i>CV (PDF)</a></li>{% endif %}
+</ul>

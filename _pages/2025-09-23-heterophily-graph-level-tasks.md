@@ -21,4 +21,4 @@ This paper analyzes heterophily in graph-level prediction, focusing on motif-bas
 
 ## Venue
 
-NeurIPS 2025 Workshop: **New Perspectives in Graph Machine Learning (NPGML)**.
+NeurIPS 2025 Workshop: **New Perspectives in Advancing Graph Machine Learning (NPGML)**.

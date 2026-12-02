@@ -1,0 +1,258 @@
+% Qinhan Hou -- general academic CV.
+% Build with bin/build_cv.sh, which compiles this file and publishes
+% assets/pdf/cv.pdf. Keep facts consistent with _data/cv.yml and
+% _bibliography/papers.bib. This file is public in the website repository.
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Packages ----------
+\usepackage[a4paper,top=1.6cm,bottom=1.9cm,left=1.9cm,right=1.9cm,footskip=0.9cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[default]{sourcesanspro}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{hyperref}
+
+% ---------- Colours (shared with silentstars.github.io) ----------
+\definecolor{accent}{HTML}{176A72}
+\definecolor{muted}{HTML}{5D666D}
+\definecolor{rulecolor}{HTML}{C5D5D6}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=accent,
+  linkcolor=accent,
+  citecolor=accent,
+  pdftitle={Qinhan Hou -- Curriculum Vitae},
+  pdfauthor={Qinhan Hou},
+  pdfsubject={Curriculum Vitae},
+  pdfkeywords={graph machine learning, graph neural networks, Graph ODEs,
+    Graph Transformers, language models, reasoning}
+}
+
+% ---------- Layout ----------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\linespread{1.05}
+\raggedright
+
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}[{\color{rulecolor}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{13pt}{6pt}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+
+\setlist[itemize]{leftmargin=1.1em, label={\color{accent}\textbullet}, itemsep=1.5pt, topsep=2.5pt, parsep=0pt}
+
+% \cventry{role}{dates}{organisation and place}
+\newcommand{\cventry}[3]{%
+  \Needspace{3\baselineskip}%
+  \textbf{#1}\hfill{\color{muted}#2}\par
+  #3\par}
+\newcommand{\entrygap}{\vspace{7pt}}
+
+% Publications: one continuous numbering across subsections.
+\newlist{pubs}{enumerate}{1}
+\setlist[pubs]{label={[\arabic*]}, leftmargin=2.2em, labelsep=0.55em, align=left, itemsep=5pt, topsep=2.5pt, parsep=0pt}
+\newcommand{\me}{\textbf{Q.~Hou}}
+
+% ---------- Footer ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{muted}Qinhan Hou \textperiodcentered{} Curriculum Vitae \textperiodcentered{} updated 2 December 2026}
+\fancyfoot[R]{\footnotesize\color{muted}\thepage\,/\,\pageref*{LastPage}}
+
+\begin{document}
+
+% ============================================================
+% Header
+% ============================================================
+{\fontsize{24}{28}\selectfont\bfseries Qinhan Hou}\par
+\vspace{4pt}
+{\large Doctoral Researcher, University of Helsinki, Finland}\par
+\vspace{5pt}
+{\small
+\href{mailto:hou.qinhan@helsinki.fi}{hou.qinhan@helsinki.fi}%
+\enspace{\color{rulecolor}|}\enspace
+\href{https://silentstars.github.io/}{silentstars.github.io}%
+\enspace{\color{rulecolor}|}\enspace
+ORCID \href{https://orcid.org/0009-0007-9296-4788}{0009-0007-9296-4788}%
+\enspace{\color{rulecolor}|}\enspace
+\href{https://scholar.google.com/citations?user=Mp2BNQsAAAAJ}{Google Scholar}%
+\enspace{\color{rulecolor}|}\enspace
+\href{https://github.com/SilentStars}{GitHub: SilentStars}\par}
+
+% ============================================================
+\section*{Research Interests}
+% ============================================================
+\begin{itemize}
+  \item \textbf{Graph machine learning:} graph neural networks, Graph ODEs and Graph Transformers; information propagation, positional and structural encodings, and adaptive graph topology.
+  \item \textbf{Language models:} reasoning on problems with many valid solutions, and why models settle on one.
+  \item \textbf{Earlier work:} self-supervised learning for EMG-based silent speech interfaces and computational analysis of single-molecule dynamics.
+\end{itemize}
+
+% ============================================================
+\section*{Experience}
+% ============================================================
+\cventry{Doctoral Researcher}{Sep 2024 -- present}{University of Helsinki, Helsinki, Finland}
+\begin{itemize}
+  \item Graph learning: feature collapse in Graph ODEs and adaptive graph topology, distance-misaligned training in Graph Transformers, and heterophily in graph-level tasks.
+  \item Language models: how the order in which a model searches shapes the default solution it gives.
+\end{itemize}
+\entrygap
+
+\cventry{Junior Researcher}{Feb 2023 -- Aug 2024}{Swiss AI Lab IDSIA, Lugano, Switzerland}
+\begin{itemize}
+  \item Machine learning research in the group of Prof.~Jürgen Schmidhuber.
+  \item Developed methods for silent speech interfaces based on facial electromyography (EMG), including self-supervised pretraining and EMG-to-speech modelling.
+  \item Supported teaching and co-supervised a master's thesis.
+\end{itemize}
+\entrygap
+
+\cventry{Research Assistant}{Jul 2021 -- Oct 2022}{Deindl Lab, Uppsala University, Uppsala, Sweden}
+\begin{itemize}
+  \item Developed computational methods for single-molecule biophysics: image alignment, sequencing data processing, and machine learning for molecular time-series data.
+\end{itemize}
+\entrygap
+
+\cventry{Software Developer Intern}{Jul 2019 -- Aug 2020}{NetEase Inc., Beijing, China}
+\begin{itemize}
+  \item Developed and maintained components of a language translation software system.
+\end{itemize}
+
+% ============================================================
+\section*{Education}
+% ============================================================
+\cventry{MSc in Computer Science}{Sep 2020 -- Oct 2022}{Uppsala University, Uppsala, Sweden}
+{\color{muted}Thesis:} \textit{A Pipeline of smFRET Data Processing Combined with NGS Technology}\par
+\entrygap
+
+\cventry{BEng in Software Engineering}{Sep 2016 -- Jun 2020}{Tianjin University, Tianjin, China}
+{\color{muted}Thesis:} \textit{Decoding Music Genres Based on High Resolution Brain Activity Information}\par
+{\color{muted}Exchange:} project-based exchange in Data Science, ESILV -- École Supérieure d'Ingénieurs Léonard de Vinci, Paris, France, Apr -- Jun 2019\par
+
+% ============================================================
+\section*{Publications}
+% ============================================================
+\subsection*{Preprints}
+\begin{pubs}
+  \item \me{} and J.~Tang.
+  ``Many Solutions, One Answer: Search Order Shapes the Default Solutions of Language Models.''
+  \textit{arXiv preprint}, 2026.
+  \href{https://arxiv.org/abs/2611.25916}{arXiv:2611.25916}.
+\end{pubs}
+
+\subsection*{Conference and journal papers}
+\begin{pubs}[resume]
+  \item \me{} and J.~Tang.
+  ``Avoiding Feature Collapse in Graph ODEs via Hysteretic Topology Evolution.''
+  \textit{Advances in Neural Information Processing Systems (NeurIPS), Main Track}, 2026. Accepted.
+  \href{https://openreview.net/forum?id=exnh1WJ5TA}{OpenReview};
+  earlier version: \href{https://arxiv.org/abs/2604.24293}{arXiv:2604.24293}.
+
+  \item J.~Aguirre Rivera, G.~Mao, A.~Sabantsev, M.~Panfilov, \me{}, M.~Lindell, C.~Chanez, F.~Ritort, M.~Jinek, and S.~Deindl.
+  ``Massively parallel analysis of single-molecule dynamics on next-generation sequencing chips.''
+  \textit{Science}, 385(6711):892--898, 2024.
+  \href{https://doi.org/10.1126/science.adn5371}{doi:10.1126/science.adn5371}.
+
+  \item \me{}, S.~van Gogh, K.~Scheck, Z.~Ren, T.~Schultz, M.~Wand, and J.~Schmidhuber.
+  ``emg2vec: Self-supervised Pretraining in Electromyography-based Silent Speech Interfaces.''
+  \textit{46th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)}, 2024. Oral presentation.
+  \href{https://doi.org/10.1109/EMBC53108.2024.10781736}{doi:10.1109/EMBC53108.2024.10781736}.
+
+  \item Z.~Ren, K.~Scheck, \me{}, S.~van Gogh, M.~Wand, and T.~Schultz.
+  ``Diff-ETS: Learning a Diffusion Probabilistic Model for Electro\-myography-to-Speech Conversion.''
+  \textit{46th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)}, 2024.
+  \href{https://doi.org/10.1109/EMBC53108.2024.10781553}{doi:10.1109/EMBC53108.2024.10781553}.
+
+  \item K.~Scheck, Z.~Ren, T.~Dombeck, J.~Sonnert, S.~van Gogh, \me{}, M.~Wand, and T.~Schultz.
+  ``Cross-Speaker Training and Adaptation for Electro\-myography-to-Speech Conversion.''
+  \textit{46th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)}, 2024.
+  \href{https://doi.org/10.1109/EMBC53108.2024.10781707}{doi:10.1109/EMBC53108.2024.10781707}.
+
+  \item \me{} and G.~Zhang.
+  ``Decoding Music Genres Based on High Resolution Brain Activity Information.''
+  \textit{Asia-Pacific Signal and Information Processing Association Annual Summit and Conference (APSIPA ASC)}, pp.~1657--1665, 2020. Oral presentation.
+\end{pubs}
+
+\subsection*{Workshop papers and extended abstracts}
+\begin{pubs}[resume]
+  \item \me{} and J.~Tang.
+  ``Distance-Misaligned Training in Graph Transformers and Adaptive Graph-Aware Control.''
+  \textit{Graph Signal Processing Workshop (GSP)}, 2026. Extended abstract; poster presentation.
+  \href{https://arxiv.org/abs/2604.22413}{arXiv:2604.22413}.
+
+  \item \me{}, Y.~Zheng, X.~Zhang, S.~Luan, and J.~Tang.
+  ``Exploring Heterophily in Graph-level Tasks.''
+  \textit{NeurIPS 2025 Workshop on New Perspectives in Advancing Graph Machine Learning (NPGML)}, 2025.
+  \href{https://arxiv.org/abs/2509.18893}{arXiv:2509.18893}.
+\end{pubs}
+
+% ============================================================
+\section*{Teaching and Supervision}
+% ============================================================
+\cventry{Lecturer, \textit{Principles of Bioscience Omics}}{Sep 2025 -- present}{University of Helsinki, Helsinki, Finland}
+Lectures on machine learning methods for biomedical data.\par
+\entrygap
+
+\cventry{Teaching Assistant, \textit{Machine Learning}}{Sep 2023 -- Jan 2024}{Università della Svizzera italiana (USI), Lugano, Switzerland}
+Exercises and student supervision.\par
+\entrygap
+
+\cventry{Master's thesis co-supervisor: Xichun Zhang}{Jun 2025 -- present}{University of Helsinki, Helsinki, Finland}
+Heterophily in graph-level tasks and training dynamics of Graph Transformers.\par
+\entrygap
+
+\cventry{Master's thesis co-supervisor: Christian Squadrito}{Sep 2023 -- Apr 2024}{Università della Svizzera italiana (USI), Lugano, Switzerland}
+Machine learning for EMG-based silent speech interfaces.\par
+
+% ============================================================
+\section*{Talks and Presentations}
+% ============================================================
+\begin{itemize}
+  \item Poster, \textit{Distance-Misaligned Training in Graph Transformers and Adaptive Graph-Aware Control}. Graph Signal Processing Workshop (GSP), Madrid, Spain, June 2026.
+  \item Oral presentation, \textit{emg2vec: Self-supervised Pretraining in Electromyography-based Silent Speech Interfaces}. IEEE EMBC 2024, Orlando, Florida, USA, July 2024.
+  \item Oral presentation, \textit{Decoding Music Genres Based on High Resolution Brain Activity Information}. APSIPA ASC 2020, Auckland, New Zealand, December 2020.
+\end{itemize}
+
+% ============================================================
+\section*{Academic Service}
+% ============================================================
+\begin{itemize}
+  \item Reviewer: NeurIPS 2025, ICML 2026, NeurIPS 2026; biomedical journals.
+  \item Local Organising Committee, International Symposium on Bioinformatics Research and Applications (ISBRA), Helsinki, Finland, 2025.
+  \item Local Organising Committee, 33rd International Conference on Artificial Neural Networks (ICANN), Lugano, Switzerland, 2023--2024.
+  \item International Student Representative, Uppsala University, 2022.
+\end{itemize}
+
+% ============================================================
+\section*{Awards and Honours}
+% ============================================================
+\begin{itemize}
+  \item Gold Reviewer, ICML 2026.
+  \item Excellent Thesis Award, Tianjin University, 2020.
+  \item Outstanding Student Award, Tianjin University, 2018--2019.
+\end{itemize}
+
+% ============================================================
+\section*{Summer Schools}
+% ============================================================
+\cventry{LOGML Summer School}{Jul 2026}{London, United Kingdom}
+Project: \textit{An alternative perspective on Information Propagation in Graph Neural Networks}, mentored by Giuseppe Alessio D'Inverno.\par
+\entrygap
+
+\cventry{Summer School on Applied Deep Learning in Bioinformatics}{Aug 2025}{Copenhagen, Denmark}
+
+% ============================================================
+\section*{Languages}
+% ============================================================
+Mandarin Chinese (native)
+\enspace{\color{rulecolor}|}\enspace English (full professional proficiency)
+\enspace{\color{rulecolor}|}\enspace Italian (basic)
+\enspace{\color{rulecolor}|}\enspace Finnish (beginner)
+
+\end{document}

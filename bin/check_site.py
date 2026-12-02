@@ -33,6 +33,8 @@ required = [
     "talks/index.html",
     "publication/hysteretic-graph-odes/index.html",
     "publication/heterophily-graph-level-tasks/index.html",
+    "publication/many-solutions-one-answer/index.html",
+    "files/hou2026many.bib",
     "assets/img/qinhan-hou.jpg",
     "assets/pdf/cv.pdf",
     "assets/css/main.css",
@@ -76,9 +78,11 @@ if (root / "index.html").is_file():
             errors.append(f"Homepage missing: {text}")
 if (root / "publications/index.html").is_file():
     publications = (root / "publications/index.html").read_text()
-    for text in ["Avoiding Feature Collapse", "Exploring Heterophily", "Distance-Misaligned", "single-molecule dynamics", "emg2vec", "Diff-ETS", "Cross-Speaker", "Decoding Music Genres"]:
+    for text in ["Many Solutions, One Answer", "Avoiding Feature Collapse", "Exploring Heterophily", "Distance-Misaligned", "single-molecule dynamics", "emg2vec", "Diff-ETS", "Cross-Speaker", "Decoding Music Genres"]:
         if text not in publications:
             errors.append(f"Publications missing: {text}")
+if (root / "activities/index.html").is_file() and "&lt;h2" in (root / "activities/index.html").read_text():
+    errors.append("Activities shows escaped HTML headings")
 if (root / "assets/pdf/cv.pdf").is_file() and not (root / "assets/pdf/cv.pdf").read_bytes().startswith(b"%PDF-"):
     errors.append("CV download is not a PDF")
 

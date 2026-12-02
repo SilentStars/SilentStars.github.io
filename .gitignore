@@ -21,3 +21,11 @@ __pycache__/
 *.pyc
 
 .DS_Store
+
+# CV sources. Only the general CV source is tracked; its compiled PDF is published
+# as assets/pdf/cv.pdf (run bin/build_cv.sh). Application-specific versions
+# (e.g. cv/biomedicum_fund/), the original portrait and LaTeX build files stay local.
+cv/*
+!cv/general/
+cv/general/*
+!cv/general/cv.tex

@@ -1,14 +1,37 @@
 {% assign activity = include.activity %}
+{% assign start_month = activity.date | date: '%Y-%m' %}
+{% assign end_month = activity.end_date | date: '%Y-%m' %}
+{% assign start_year = activity.date | date: '%Y' %}
+{% assign end_year = activity.end_date | date: '%Y' %}
 <article class="activity-entry" id="{{ activity.id | escape }}" aria-labelledby="{{ activity.id | escape }}-title">
   <p class="activity-eyebrow">{{ activity.kind_label | escape }} · {{ activity.location | escape }}</p>
   <h3 id="{{ activity.id | escape }}-title"><a href="{{ activity.website | escape }}">{{ activity.title | escape }}</a></h3>
-  <p class="activity-dates"><time datetime="{{ activity.date }}">{{ activity.date | date: '%-d' }}</time>–<time datetime="{{ activity.end_date }}">{{ activity.end_date | date: '%-d %B %Y' }}</time></p>
+  <p class="activity-dates">
+    {%- if activity.end_date == nil or activity.end_date == activity.date -%}
+      <time datetime="{{ activity.date }}">{{ activity.date | date: '%-d %B %Y' }}</time>
+    {%- elsif start_month == end_month -%}
+      <time datetime="{{ activity.date }}">{{ activity.date | date: '%-d' }}</time>–<time datetime="{{ activity.end_date }}">{{ activity.end_date | date: '%-d %B %Y' }}</time>
+    {%- elsif start_year == end_year -%}
+      <time datetime="{{ activity.date }}">{{ activity.date | date: '%-d %B' }}</time> – <time datetime="{{ activity.end_date }}">{{ activity.end_date | date: '%-d %B %Y' }}</time>
+    {%- else -%}
+      <time datetime="{{ activity.date }}">{{ activity.date | date: '%-d %B %Y' }}</time> – <time datetime="{{ activity.end_date }}">{{ activity.end_date | date: '%-d %B %Y' }}</time>
+    {%- endif -%}
+  </p>
   <p>{{ activity.description | escape }}</p>
-  {% if activity.project_title %}
-    <p><strong>Project:</strong> <a href="{{ activity.project_url }}">{{ activity.project_title | escape }}</a><br>With {{ activity.mentor | escape }} as our mentor.</p>
-  {% endif %}
-  {% if activity.presentation_title %}
-    <p><strong>Poster:</strong> {{ activity.presentation_title | escape }}<br>{{ activity.authors | join: ', ' }} · {{ activity.presentation_date | date: '%-d %B %Y' }}</p>
+  {% if activity.project_title or activity.presentation_title %}
+    <dl class="activity-meta">
+      {% if activity.project_title %}
+        <dt>Project</dt>
+        <dd>
+          <a href="{{ activity.project_url }}">{{ activity.project_title | escape }}</a>
+          {%- if activity.mentor %}{% unless activity.description contains activity.mentor %} · mentored by {{ activity.mentor | escape }}{% endunless %}{% endif %}
+        </dd>
+      {% endif %}
+      {% if activity.presentation_title %}
+        <dt>Poster</dt>
+        <dd>{{ activity.presentation_title | escape }}<br><span class="activity-byline">{{ activity.authors | join: ', ' }} · {{ activity.presentation_date | date: '%-d %B %Y' }}</span></dd>
+      {% endif %}
+    </dl>
   {% endif %}
   <p class="activity-links"><a href="{{ activity.website }}">Event website</a>{% if activity.programme_url %} · <a href="{{ activity.programme_url }}">Programme</a>{% endif %}{% if activity.abstract_url %} · <a href="{{ activity.abstract_url }}">Extended abstract</a>{% endif %}</p>
 </article>

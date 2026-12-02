@@ -1,7 +1,7 @@
 # Design
 
 ## Source of truth
-- Status: Active. Last refreshed: 2026-10-25.
+- Status: Active. Last refreshed: 2026-12-02.
 - Surfaces: homepage, publications, activities, teaching, blog, CV, and existing paper URLs.
 - Evidence: owner chose the official al-folio demo; _pages/about.md, _data/activities.yml, original CV, and the supplied portrait.
 
@@ -26,21 +26,26 @@
 ## Design principles
 - Reuse al-folio components. Prefer white space and typography over decoration.
 - Make scientific and professional claims traceable to the owner’s CV or paper records.
-- Keep a full publication list on its own page; three selected papers are enough for the homepage.
+- Keep a full publication list on its own page; three or four selected papers are enough for the homepage.
 
 ## Visual language
 - Use al-folio light/dark themes, Roboto text, and a restrained teal accent (#176a72 light, #79c9cc dark).
+- Body text is #1f2328; meta text is #5d666d (light) / #a0a8ae (dark) so small labels meet AA contrast. Venue badges keep white text in both themes.
+- Links that act as controls (publication buttons, contact links) are quiet outlined pills that pick up the accent on hover.
+- The PDF CV shares the accent colour and is built from cv/general/cv.tex.
 - Keep a 960px content width, generous paragraph spacing, and the supplied portrait with CSS cropping.
 - Keep motion limited to existing theme interactions; avoid decorative effects.
 
 ## Components
 - Reuse theme about/page/CV/post layouts, BibTeX paper entries, search, and navigation.
-- Site-owned additions: activity-entry.liquid and _personal.scss.
+- Site-owned additions: activity-entry.liquid, contact-links.liquid and _personal.scss.
+- The homepage places selected papers and contact links in the page body (selected_papers and social are off in front matter) so the order matches the information architecture.
+- Activities are grouped by year; on wide screens the year label stays beside its entries. Keep Liquid HTML in Markdown pages unindented, or Markdown renders it as a code block.
 - The Sass entry point override appends personal rules; other runtime remains gem-owned.
 
 ## Accessibility
 - Aim for WCAG 2.2 AA: readable contrast, semantic headings, descriptive links, and visible keyboard focus.
-- Use text alongside icons where appropriate; preserve the theme’s keyboard and menu semantics.
+- Use text alongside icons where appropriate (homepage contact links carry visible labels); preserve the theme’s keyboard and menu semantics.
 - Respect system reduced-motion preferences in theme components.
 
 ## Responsive behavior

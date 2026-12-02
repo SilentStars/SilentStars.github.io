@@ -5,6 +5,7 @@ The owner selected al-folio. Do not submit personal-site changes to upstream the
 
 - Read DESIGN.md before changing the presentation.
 - Keep personal content in _pages/, _data/, _bibliography/, and assets/.
+- The CV source is cv/general/cv.tex; bin/build_cv.sh compiles it into assets/pdf/cv.pdf. The repository is public: everything else under cv/ (application-specific CVs such as cv/biomedicum_fund/, photos, LaTeX build files) is gitignored and must never be committed.
 - Theme runtime is provided by pinned al-folio gems in Gemfile and _config.yml. Keep their plugin lists aligned.
 - assets/css/main.scss intentionally overrides the gem entry point only to append _sass/_personal.scss. Track it with the al-folio override audit.
 - _plugins/local_style_cache.rb ensures edits to local Sass and theme dependencies invalidate browser CSS caches; keep its regression check passing.

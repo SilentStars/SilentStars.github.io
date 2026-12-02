@@ -10,16 +10,21 @@ nav_order: 2
 
 From a bioinformatics course in Copenhagen to a group project in London and a poster in Madrid, here are a few places I’ve been learning and sharing ideas.
 
-{% assign activities = site.data.activities | sort: 'date' | reverse %}
-{% assign current_year = '' %}
-{% for activity in activities %}
-  {% assign activity_year = activity.date | date: '%Y' %}
-  {% if activity_year != current_year %}
-    <h2>{{ activity_year }}</h2>
-    {% assign current_year = activity_year %}
-  {% endif %}
-  {% include activity-entry.liquid activity=activity %}
+{% comment %}
+Keep this block unindented: Markdown treats lines indented by four spaces as code,
+which previously printed the year headings as literal "<h2>2026</h2>".
+{% endcomment %}
+{% assign activities_by_year = site.data.activities | sort: 'date' | reverse | group_by_exp: 'activity', "activity.date | date: '%Y'" %}
+<div class="activity-timeline">
+{% for year in activities_by_year %}
+<section class="activity-year" aria-labelledby="year-{{ year.name }}">
+<h2 class="activity-year-label" id="year-{{ year.name }}">{{ year.name }}</h2>
+<div class="activity-year-entries">
+{% for activity in year.items %}{% include activity-entry.liquid activity=activity %}{% endfor %}
+</div>
+</section>
 {% endfor %}
+</div>
 
 ## behind the scenes
 

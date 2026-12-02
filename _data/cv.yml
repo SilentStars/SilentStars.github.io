@@ -3,8 +3,9 @@ cv:
   label: Doctoral Researcher
   email: hou.qinhan@helsinki.fi
   location: Helsinki, Finland
-  summary: I study graph learning and information propagation, with earlier research
-    in silent speech interfaces and single-molecule biophysics.
+  summary: I study graph learning and information propagation, and more recently reasoning
+    in language models, with earlier research in silent speech interfaces and single-molecule
+    biophysics.
   social_networks:
   - network: GitHub
     username: SilentStars
@@ -16,7 +17,7 @@ cv:
       start_date: '2024-09-01'
       end_date: present
       summary: Graph neural networks, Graph Transformers, positional and structural
-        encodings, and information propagation.
+        encodings, and information propagation; reasoning in language models.
     - company: Swiss AI Lab IDSIA
       position: Junior Researcher
       location: Lugano, Switzerland

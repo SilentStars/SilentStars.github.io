@@ -6,11 +6,12 @@ last_name: Hou
 contact_note: The best way to reach me is by email. I’m always happy to hear about
   ideas that connect with my work.
 description: Qinhan Hou — doctoral researcher at the University of Helsinki, working
-  on graph learning, information flow, and machine learning for biological data.
+  on graph learning, information flow, reasoning in language models, and machine
+  learning for biological data.
 footer_text: Powered by <a href="https://jekyllrb.com/">Jekyll</a> and <a href="https://github.com/alshedivat/al-folio">al-folio</a>.
   Hosted on <a href="https://pages.github.com/">GitHub Pages</a>.
 keywords: Qinhan Hou, graph machine learning, graph neural networks, Graph ODEs, Graph
-  Transformers, bioinformatics, University of Helsinki
+  Transformers, language models, LLM reasoning, bioinformatics, University of Helsinki
 lang: en
 icon: favicon.svg
 apple_touch_icon:
@@ -126,6 +127,7 @@ exclude:
 - THEME.md
 - docs/
 - bin/
+- cv/
 - Gemfile
 - Gemfile.lock
 - vendor/

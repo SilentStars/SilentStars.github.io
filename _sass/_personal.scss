@@ -1,15 +1,43 @@
+// Personal refinements on top of al-folio. DESIGN.md is the source of truth:
+// restrained teal accent, typography and white space over decoration.
+
+// ---------- Tokens ----------
 :root {
   --global-theme-color: #176a72;
   --global-hover-color: #12575e;
+  // Softer than pure black (~16:1 on white).
+  --global-text-color: #1f2328;
+  // The theme's #828282 is ~3.9:1 on white; meta text needs AA (4.5:1).
+  --global-text-color-light: #5d666d;
+  --personal-accent-soft: rgba(23, 106, 114, 0.07);
+  --personal-accent-border: rgba(23, 106, 114, 0.32);
 }
 html[data-theme="dark"] {
   --global-theme-color: #79c9cc;
   --global-hover-color: #a5e0e2;
+  --global-text-color-light: #a0a8ae;
+  --personal-accent-soft: rgba(121, 201, 204, 0.09);
+  --personal-accent-border: rgba(121, 201, 204, 0.38);
 }
+::selection { background: rgba(23, 106, 114, 0.18); }
+html[data-theme="dark"] ::selection { background: rgba(121, 201, 204, 0.3); }
+
+// ---------- Page headers and reading rhythm ----------
 .post-header { margin-bottom: 1.8rem; }
 .post-title { letter-spacing: -0.025em; }
+.post-header .desc,
+.post-description {
+  color: var(--global-text-color-light);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+.post-header .desc { margin: 0.4rem 0 0; }
+.post-header .desc a { color: var(--global-theme-color); }
 .post article { line-height: 1.7; }
-.post h2 { margin-top: 2.2rem; margin-bottom: 1rem; }
+.post h2 { margin-top: 2.4rem; margin-bottom: 1rem; }
+.post article strong { font-weight: 500; }
+
+// ---------- Homepage ----------
 .profile { margin-bottom: 1.2rem; }
 .profile img {
   aspect-ratio: 4 / 5;
@@ -18,23 +46,177 @@ html[data-theme="dark"] {
   border-radius: 0.45rem;
   box-shadow: none;
 }
+.research-list { padding-left: 0; list-style: none; }
+.research-list li { position: relative; padding-left: 1.35rem; margin-bottom: 0.9rem; }
+.research-list li::before {
+  content: "";
+  position: absolute;
+  left: 0.1rem;
+  top: 0.82em;
+  width: 0.55rem;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--global-theme-color);
+}
 .recent-activities { padding: 0; list-style: none; }
 .recent-activities li { display: flex; gap: 1.25rem; margin-bottom: 1.1rem; }
-.recent-activities .activity-date { flex: 0 0 5rem; padding-top: 0.1rem; color: var(--global-text-color-light); font-size: 0.88rem; }
-.recent-activities p { margin: 0.15rem 0 0; font-size: 0.95rem; }
-.activity-entry { padding: 1.15rem 0 1.4rem; border-bottom: 1px solid var(--global-divider-color); }
+.recent-activities .activity-date {
+  flex: 0 0 5rem;
+  padding-top: 0.1rem;
+  color: var(--global-text-color-light);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+.recent-activities p { margin: 0.15rem 0 0; font-size: 0.95rem; color: var(--global-text-color-light); }
+.contact-note { color: var(--global-text-color-light); margin-bottom: 0.9rem; }
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.38rem 0.9rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 999px;
+  color: var(--global-text-color);
+  font-size: 0.92rem;
+  line-height: 1.35;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.contact-links a:hover,
+.contact-links a:focus-visible {
+  color: var(--global-theme-color);
+  border-color: var(--personal-accent-border);
+  background: var(--personal-accent-soft);
+  text-decoration: none;
+}
+.contact-links i { width: 1.05rem; color: var(--global-theme-color); font-size: 1rem; text-align: center; }
+
+// ---------- Publications (homepage selection and full list) ----------
+.publications h2.bibliography {
+  color: var(--global-text-color-light);
+  font-size: 1.35rem;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+.publications ol.bibliography li { margin-bottom: 1.7rem; }
+// Use the empty right-hand column for the entry text (theme: 2 + 8 of 12 columns).
+@media (min-width: 576px) {
+  .publications ol.bibliography li .row > .col-sm-8 { flex: 0 0 83.333333%; max-width: 83.333333%; }
+}
+.publications ol.bibliography li .abbr abbr.badge {
+  // White in both themes: the theme uses the card colour, which turns dark text
+  // on these mid-tone venue colours in dark mode.
+  color: #fff !important;
+  padding: 0.42em 0.5em;
+  border-radius: 0.3rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.publications ol.bibliography li .abbr abbr.badge a,
+.publications ol.bibliography li .abbr abbr.badge div { color: #fff; }
+.publications ol.bibliography li .title { margin-bottom: 0.2rem; font-size: 1.02rem; font-weight: 500; line-height: 1.45; }
+.publications ol.bibliography li .author { font-size: 0.94rem; line-height: 1.55; }
+.publications ol.bibliography li .author > em { border-bottom: 0; font-weight: 600; }
+.publications ol.bibliography li .periodical { color: var(--global-text-color-light); font-size: 0.9rem; line-height: 1.55; }
+.publications ol.bibliography li .periodical em { color: inherit; }
+.publications ol.bibliography li .links { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; }
+.publications ol.bibliography li .links a.btn {
+  margin: 0;
+  padding: 0.18rem 0.7rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--global-text-color-light);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.publications ol.bibliography li .links a.btn:hover,
+.publications ol.bibliography li .links a.btn:focus-visible {
+  color: var(--global-theme-color);
+  border-color: var(--personal-accent-border);
+  background: var(--personal-accent-soft);
+}
+.publications ol.bibliography li div.abstract.hidden { border: 0; border-left: 2px solid transparent; border-radius: 0 0.3rem 0.3rem 0; }
+.publications ol.bibliography li div.abstract.hidden.open {
+  margin-top: 0.6rem;
+  border-left-color: var(--global-theme-color);
+  background: var(--personal-accent-soft);
+}
+.publications ol.bibliography li .hidden p { margin: 0.7rem 0.95rem; text-align: left; line-height: 1.6; }
+.publications ol.bibliography li div.bibtex.hidden.open { margin-top: 0.6rem; }
+#bibsearch { border-radius: 0.4rem; }
+
+// ---------- Activities ----------
+.activity-timeline { margin-top: 1.6rem; }
+.activity-year { border-top: 1px solid var(--global-divider-color); }
+.post .activity-year-label {
+  margin: 1.15rem 0 0;
+  color: var(--global-text-color-light);
+  font-size: 1.45rem;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.activity-entry {
+  padding: 1.15rem 0 1.4rem;
+  border-bottom: 1px solid var(--global-divider-color);
+  scroll-margin-top: 5rem;
+}
+.activity-year-entries > .activity-entry:last-child { border-bottom: 0; }
 .activity-entry h3 { margin: 0.25rem 0 0.35rem; font-size: 1.35rem; }
-.activity-eyebrow, .activity-dates { font-size: 0.88rem; color: var(--global-text-color-light); margin-bottom: 0.45rem; }
+.activity-eyebrow, .activity-dates { margin-bottom: 0.45rem; color: var(--global-text-color-light); font-size: 0.88rem; }
 .activity-eyebrow { text-transform: uppercase; letter-spacing: 0.05em; }
-.activity-links { font-size: 0.9rem; margin-bottom: 0; }
+.activity-meta { margin-bottom: 0.8rem; font-size: 0.95rem; }
+.activity-meta dt { float: left; clear: left; margin-right: 0.35rem; font-weight: 500; }
+.activity-meta dt::after { content: ":"; }
+.activity-meta dd { margin: 0 0 0.3rem; }
+.activity-byline { color: var(--global-text-color-light); font-size: 0.9rem; }
+.activity-links { margin-bottom: 0; font-size: 0.9rem; }
+@media (min-width: 768px) {
+  .activity-year { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: 1.5rem; }
+  .post .activity-year-label { position: sticky; top: 5rem; align-self: start; }
+}
+
 a:focus-visible, button:focus-visible { outline: 2px solid var(--global-theme-color); outline-offset: 4px; }
+
+// ---------- CV ----------
+.cv .card { border-radius: 0.6rem; box-shadow: none; }
+.cv .card .card-title { margin-bottom: 0.6rem; font-size: 1.4rem; letter-spacing: -0.01em; }
+.cv .card .list-group-item .badge {
+  border: 1px solid var(--personal-accent-border);
+  background-color: var(--personal-accent-soft) !important;
+  color: var(--global-theme-color) !important;
+  letter-spacing: 0.03em;
+}
 .cv .list-group { padding-left: 0; list-style: none; }
 .cv .list-group-item > .row { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 1rem; margin: 0; }
 .cv .list-group-item > .row > div { width: auto; max-width: none; padding: 0; }
 .cv .list-group-item > .row h6 { margin-left: 0 !important; }
+.cv .list-group-item > .row h6[style*="italic"] { color: var(--global-text-color-light); }
 .cv .date-column { transform: none; width: auto; text-align: left; }
-.cv p.location { white-space: normal; overflow-wrap: anywhere; line-height: 1.4; }
+.cv .date-column table.table-cv td { border-top: 0; }
+.cv p.location {
+  color: var(--global-text-color-light);
+  font-size: 0.78rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
 .cv .list-group-item { padding: 1rem 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-links a, .publications ol.bibliography li .links a.btn { transition: none; }
+}
 @media (max-width: 767.98px) {
   .navbar-expand-sm .navbar-toggler { display: block; margin-left: auto; }
   .navbar-expand-sm .navbar-collapse-main { flex-basis: 100%; width: 100%; text-align: left; }
@@ -50,8 +232,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--global-theme-co
     .navbar-expand-sm .navbar-collapse-main { display: none !important; }
     .navbar-expand-sm .navbar-collapse-main.show { display: block !important; }
   }
+  // On phones the venue column stacks above the entry; keep the badge compact
+  // instead of stretching the theme's .w-100 bar across the screen.
+  @media (max-width: 575.98px) {
+    .publications ol.bibliography li .abbr abbr.badge { width: auto !important; min-width: 4.5rem; }
+  }
 }
 @media (max-width: 575.98px) {
+  .post-title { font-size: 2rem; }
   .profile.float-right { float: none; margin: 0 auto 1.8rem; max-width: 340px; }
   .profile img { aspect-ratio: 1; }
   .recent-activities li { gap: 0.75rem; }
