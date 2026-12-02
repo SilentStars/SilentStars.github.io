@@ -5,6 +5,9 @@ title: publications
 description: Graph learning, language models, biological data, and a few questions that connect them.
 nav: true
 nav_order: 1
+# Lets readers enlarge the paper figures.
+images:
+  medium_zoom: true
 ---
 
 

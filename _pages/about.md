@@ -12,6 +12,9 @@ profile:
 # so they follow the order in DESIGN.md.
 selected_papers: false
 social: false
+# Lets readers enlarge the selected-paper figures.
+images:
+  medium_zoom: true
 announcements:
   enabled: false
 latest_posts:

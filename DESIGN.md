@@ -40,6 +40,7 @@
 - Reuse theme about/page/CV/post layouts, BibTeX paper entries, search, and navigation.
 - Site-owned additions: activity-entry.liquid, contact-links.liquid and _personal.scss.
 - The homepage places selected papers and contact links in the page body (selected_papers and social are off in front matter) so the order matches the information architecture.
+- Selected papers can show their main figure as a thumbnail (`preview` in papers.bib, WebP in assets/img/publication_preview/); zoom is enabled only on the homepage and publications page, and thumbnails are capped at phone width.
 - Activities are grouped by year; on wide screens the year label stays beside its entries. Keep Liquid HTML in Markdown pages unindented, or Markdown renders it as a code block.
 - The Sass entry point override appends personal rules; other runtime remains gem-owned.
 
